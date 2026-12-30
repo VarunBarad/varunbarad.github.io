@@ -140,9 +140,7 @@ table {
   max-width: 100%;
   border-collapse: separate;
   border-spacing: 0;
-  border: 1px solid var(--border-color);
-  border-radius: var(--border-radius-md);
-  margin-bottom: var(--spacing-xl);
+  margin: var(--spacing-2xl) 0;
   overflow-x: auto;
   display: block;
 }
@@ -154,19 +152,49 @@ td {
   border-bottom: 1px solid var(--border-color);
 }
 
-th:last-child,
-td:last-child {
-  border-right: none;
+th:first-child,
+td:first-child {
+  border-left: 1px solid var(--border-color);
 }
 
-tr:last-child td {
-  border-bottom: none;
+table > :is(:first-child, caption + *) > tr:first-child > * {
+  border-top: 1px solid var(--border-color);
+}
+
+table > :is(:first-child, caption + *) > tr:first-child > :first-child {
+  border-top-left-radius: var(--border-radius-md);
+}
+
+table > :is(:first-child, caption + *) > tr:first-child > :last-child {
+  border-top-right-radius: var(--border-radius-md);
+}
+
+table > :last-child > tr:last-child > :first-child {
+  border-bottom-left-radius: var(--border-radius-md);
+}
+
+table > :last-child > tr:last-child > :last-child {
+  border-bottom-right-radius: var(--border-radius-md);
 }
 
 th {
   background-color: var(--surface-color);
   font-weight: var(--font-weight-semibold);
   color: var(--text-color);
+}
+
+table > caption {
+  margin-top: 0;
+  margin-bottom: var(--spacing-sm);
+  text-align: center;
+  font-size: var(--font-size-sm);
+  color: var(--text-color-muted);
+  font-style: italic;
+}
+
+table > caption[style*="caption-side: bottom"] {
+  margin-top: var(--spacing-sm);
+  margin-bottom: 0;
 }
 
 /* Post styles */

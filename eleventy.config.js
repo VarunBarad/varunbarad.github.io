@@ -2,6 +2,7 @@ const feedPlugin = require('@11ty/eleventy-plugin-rss');
 const { EleventyRenderPlugin } = require('@11ty/eleventy');
 const syntaxHighlightPlugin = require("@11ty/eleventy-plugin-syntaxhighlight");
 const prismLanguageLox = require("./prism_language_lox");
+const multiMdTable = require('markdown-it-multimd-table');
 const { ZonedDateTime, ZoneId, DateTimeFormatter } = require('@js-joda/core');
 require('@js-joda/timezone');
 
@@ -17,6 +18,12 @@ module.exports = function(eleventyConfig) {
       .format(DateTimeFormatter.ofPattern('yyyy-MM-dd^HH:mm:ssXXX'))
       .replace('^', 'T');
   });
+
+  eleventyConfig.amendLibrary('md', (mdLib) => mdLib.use(multiMdTable, {
+    autolabel: false,
+    headerless: true,
+    multibody: false,
+  }));
   
   eleventyConfig.addPlugin(EleventyRenderPlugin);
   
