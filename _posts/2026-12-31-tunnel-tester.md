@@ -11,7 +11,7 @@ categories:
   - "project"
 ---
 
-> This is coming to my mind just before I am hitting publish on post. But another way could be to try and see if a VPN service like Tailscale can help me achieve my goals here. That is for later, for now read about this adventure.
+> This is coming to my mind just before I hit publish on this post. But another way could be to try and see if a VPN service like Tailscale can help me achieve my goals here. That is for later, for now read about this adventure.
 
 I have a NAS at my home which I connect to using a Cloudflare tunnel when I am outside the home. But I use the local NAS IP to connect directly over the local network when at home, since my home internet connection has barely more than abysmal download/upload speeds.
 
